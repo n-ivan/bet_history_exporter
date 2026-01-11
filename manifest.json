@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bet History Exporter",
+  "version": "1.0",
+  "description": "Download your bet history from betting websites as a CSV file.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "scripting",
+    "webNavigation"
+  ],
+"host_permissions": [
+    "https://members.on.bet365.ca/*",
+    "https://*.bet365.ca/*",
+    "https://www.on.bet365.ca/*"
+  ],
+  "action": {
+    "default_title": "Export Bet History to CSV"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
