@@ -2,8 +2,8 @@
 function generateCSV(bets) {
     const headers = [
         'datetime', 'bet_type', 'fixture', 'selections', 'odds', 'original_odds',
-        'stake', 'return', 'bonus_bet', 'bonus_bet_amount', 'boost_type',
-        'boost_percentage', 'boost_amount'
+        'stake', 'return', 'bonus_bet_return', 'bonus_bet', 'bonus_bet_amount',
+        'boost_type', 'boost_percentage', 'boost_amount'
     ];
 
     const escapeCSV = (value) => {

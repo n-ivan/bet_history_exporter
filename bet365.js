@@ -167,14 +167,33 @@ function extractReturn(betElement) {
         returnEl = betElement.querySelector('.h-StakeReturnSectionIPOffer_ReturnContainer div');
     }
 
-    // Try GOGW section
+    // Try GOGW section - but check if it's bonus bets, not cash
     if (!returnEl) {
+        const gogwDescription = betElement.querySelector('.h-StakeReturnGogw_Description');
+        // If GOGW return is bonus bets, don't count it as cash return
+        if (gogwDescription && gogwDescription.innerText.includes('Bonus Bet')) {
+            return '0';
+        }
         returnEl = betElement.querySelector('.h-StakeReturnGogw_Return');
     }
 
     if (returnEl) {
         const match = returnEl.innerText.match(/\$([0-9.,]+)/);
         return match ? match[1] : '';
+    }
+    return '';
+}
+
+// Extract bonus bet return amount (when winnings are paid as bonus bets, not cash)
+function extractBonusBetReturn(betElement) {
+    // Check GOGW section for bonus bet returns
+    const gogwDescription = betElement.querySelector('.h-StakeReturnGogw_Description');
+    if (gogwDescription) {
+        const text = gogwDescription.innerText || '';
+        if (text.includes('Bonus Bet')) {
+            const match = text.match(/\$([0-9.,]+)/);
+            return match ? match[1] : '';
+        }
     }
     return '';
 }
@@ -268,6 +287,7 @@ async function parse_bet365() {
             original_odds: extractOriginalOdds(betElement),
             stake: extractStake(betElement),
             return: extractReturn(betElement),
+            bonus_bet_return: extractBonusBetReturn(betElement),
             bonus_bet: hasBonusBet(betElement),
             bonus_bet_amount: extractBonusBetAmount(betElement),
             boost_type: extractBoostType(betElement),
